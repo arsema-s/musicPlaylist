@@ -21,7 +21,7 @@ class DoublyPlaylist:
                 return True
             node = node.next             
         return False
-    def add_song(self, song):
+    def addSong(self, song):
         if self._id_exists(song.song_id):
             print("ID already exists!")
             return False
@@ -34,7 +34,7 @@ class DoublyPlaylist:
             self.tail = newNode
         self.size += 1
         return True
-    def insert_song(self, position, song):
+    def insertSong(self, position, song):
         if not isinstance(position, int) or position < 0 or position > self.size:
             print("Invalid position")
             return False
@@ -65,7 +65,7 @@ class DoublyPlaylist:
 
         self.size += 1
         return True
-    def remove_song(self, song_id):
+    def removeSong(self, song_id):
         if self.head is None:
             print("Playlist is empty")
             return False
@@ -93,7 +93,7 @@ class DoublyPlaylist:
 
         self.size -= 1
         return True
-    def search_song(self, title):
+    def searchSong(self, title):
         results = []
         node = self.head
         while node is not None:
@@ -101,11 +101,11 @@ class DoublyPlaylist:
                 results.append(node.song)
             node = node.next
         return results
-    def current_song(self):
+    def currentSong(self):
         if self.current is None: return None
         return self.current.song
         
-    def next_song(self):
+    def nextSong(self):
         if self.current is None:
             print("Playlist is empty")
             return None
@@ -114,7 +114,7 @@ class DoublyPlaylist:
             return self.current.song     
         self.current = self.current.next
         return self.current.song
-    def previous_song(self):
+    def previousSong(self):
         if self.current is None:
             print('Playlist is empty')
             return None
@@ -123,20 +123,20 @@ class DoublyPlaylist:
             return self.current.song
         self.current = self.current.prev
         return self.current.song
-    def display_playlist(self):
+    def displayPlaylist(self):
         node = self.head
         if node == None: print("no playlist")
         while node is not None:
             print(node.song)
             node = node.next
-    def total_duration(self):
+    def totalDuration(self):
         node = self.head
         totalTime = 0
         while node is not None:
             totalTime += node.song.duration
             node = node.next
         return totalTime
-    def reverse_playlist(self):
+    def reversePlaylist(self):
         if self.head is None:
             print("Playlist is empty")
             return False
